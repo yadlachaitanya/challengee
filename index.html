@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Yoga Dashboard</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e0f2f1;
+      color: #004d40;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a {
+      color: #00796b;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #00796b, #004d40);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      animation: slideInDown 1s ease forwards;
+      opacity: 0;
+    }
+    header p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeIn 1.5s ease forwards 1s;
+      opacity: 0;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 15px 60px;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 30px 35px;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s forwards;
+    }
+    section:nth-of-type(1) {
+      animation-delay: 0.3s;
+    }
+    section:nth-of-type(2) {
+      animation-delay: 0.6s;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .gallery img {
+      width: 30%;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.35s ease, filter 0.35s ease;
+      user-select: none;
+      opacity: 0;
+      animation: fadeUp 1s forwards;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+      z-index: 2;
+    }
+    .gallery img:nth-child(1) {
+      animation-delay: 0.9s;
+    }
+    .gallery img:nth-child(2) {
+      animation-delay: 1.1s;
+    }
+    .gallery img:nth-child(3) {
+      animation-delay: 1.3s;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 10px;
+      background: #004d40;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Animations */
+    @keyframes slideInDown {
+      0% { transform: translateY(-100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .gallery img {
+        width: 80%;
+      }
+      header h1 {
+        font-size: 2.25rem;
+      }
+      header p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Interactive Yoga Dashboard</h1>
+    <p>Explore Yoga through images that transform as you touch/click them, and learn the essence of this ancient practice.</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>What is Yoga?</h2>
+      <p>
+        Yoga is a holistic discipline originating from India that combines physical postures, breathing techniques, meditation, and ethical principles to promote overall well-being.
+      </p>
+      <p>
+        It aims to harmonize body, mind, and spirit, encouraging self-awareness, flexibility, strength, and inner peace.
+      </p>
+    </section>
+
+    <section>
+      <h2>Try it Yourself: Interactive Yoga Gallery</h2>
+      <p>Tap/click on the images below to see them transform and explore different Yoga postures and moods.</p>
+      <div class="gallery" aria-label="Interactive Yoga image gallery">
+        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=600&q=70" 
+             alt="Person doing yoga pose in nature" 
+             data-alt-src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=70" />
+             
+        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=70" 
+             alt="Group yoga class indoors" 
+             data-alt-src="https://images.unsplash.com/photo-1526406915891-d0f0f77b7f06?auto=format&fit=crop&w=600&q=70" />
+             
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=70" 
+             alt="Meditation pose during sunset" 
+             data-alt-src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=600&q=70" />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Yoga Movement | Breathe. Stretch. Transform.</p>
+  </footer>
+
+  <script>
+    // Animate sections on scroll
+    const sections = document.querySelectorAll('section');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+      section.style.animationPlayState = 'paused';
+      observer.observe(section);
+    });
+
+    // Image toggle on click
+    const images = document.querySelectorAll('.gallery img');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        const currentSrc = img.getAttribute('src');
+        const altSrc = img.getAttribute('data-alt-src');
+
+        img.setAttribute('src', altSrc);
+        img.setAttribute('data-alt-src', currentSrc);
+      });
+    });
+  </script>
+
+</body>
+</html>
